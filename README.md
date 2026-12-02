@@ -22,7 +22,7 @@ https://raw.githubusercontent.com/X-opsou/surge-bytedance-adblock/main/ByteDance
 
 - 金币页/福利页「看视频赚金币」的激励视频实际使用 `v5-novelapp.fqnovelvod.com`（实机抓到 5.6 MB 视频），不是阅读页的 `v5-se-...-novelapp`。
 - v1.6.0 为保听书曾放行 `v5-novelapp`，导致金币页广告仍可播放；v1.6.1 补回该精确域名拦截。
-- 该域也可能承载听书/TTS。若更新后听书不可用，先关闭模块，或从模块中删除 `v5-novelapp` 那一行再试；阅读正文不受该域影响。
+- 实机同时确认：本机听书/TTS 走 `v11-fq-tts.fqnovelvod.com`（约 8.9 MB 音频），与 `v5-novelapp` 分开；v1.6.1 拦截广告域后听书仍能正常播放。若你的账号/版本听书确实走 `v5-novelapp`，先关闭模块，或删除 `v5-novelapp` 那一行再试。
 
 ## v1.6.0 变更（2026-12-03）
 
