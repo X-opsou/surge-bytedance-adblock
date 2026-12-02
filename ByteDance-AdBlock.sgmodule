@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.6.0 | 番茄小说阅读广告实测规则：拦截激励视频/插页的广告决策、穿山甲素材、奖励视频 CDN 与广告 SDK；保留正文与听书主域。
+#!desc=v1.6.1 | 在 v1.6.0 基础上补拦金币页/福利页激励视频使用的 v5-novelapp.fqnovelvod.com；可能影响听书，异常时先关闭模块。
 #!author=X-opsou
 #!category=去广告
 
@@ -23,10 +23,12 @@ DOMAIN,v26-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v96-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,pre-matching
-# 2026-12-03 实机命中的激励视频视频文件（2.79 MB）。
-# 注意：不要拦 v5-novelapp.fqnovelvod.com，该域同时承载听书/TTS。
+# 2026-12-03 实机命中的激励视频视频文件（2.79 MB / 5.6 MB）。
 DOMAIN,v5-se-zjnbtc-novelapp.fqnovelvod.com,REJECT,pre-matching
 DOMAIN,lf-reward-video.bytedcdn.com,REJECT,pre-matching
+# 金币页/福利页的激励视频走 v5-novelapp；该域也可能承载听书。
+# 若听书不可用，先关闭本模块或删除本行对照。
+DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,pre-matching
 
 # ===== 广告素材 / 落地页 =====
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching
