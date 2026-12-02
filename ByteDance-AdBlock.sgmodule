@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.5.0 | 番茄阅读广告专用主机提前拦截，兼容更多明确广告字段；不加载远程脚本。
+#!desc=v1.5.1 试用版 | 新增一个番茄视频候选域的精确拦截；可能影响该域上的正常媒体。
 
 [Rule]
 # 广告专用主机在 DNS / TCP 阶段提前拦截（Surge iOS 5.14+）。
@@ -8,6 +8,8 @@ DOMAIN,ads5-normal.zijieapi.com,REJECT,pre-matching
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT,pre-matching
 DOMAIN,p9-ad-sign.byteimg.com,REJECT,pre-matching
+# 试用：番茄视频候选，仅匹配精确域名。
+DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,pre-matching
 DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,pre-matching
@@ -38,6 +40,8 @@ DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
+# 试用：番茄视频候选，仅匹配精确域名。
+DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,extended-matching
 
 # 番茄阅读页广告视频；不拦同域的正文视频。
 DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,extended-matching
