@@ -1,0 +1,21 @@
+#!name=字节系广告拦截 Lite
+#!desc=v1.0.0 | 番茄小说等字节系 App 的独立广告域名拦截；无需 MITM 或脚本。
+
+[Rule]
+# 穿山甲广告投放与素材。
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+
+# 广告专用 API；保留同主域下的其他 API。
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+
+# 广告素材签名子域；不封整个图片 CDN。
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+
+# 番茄阅读页广告视频；不拦同域的正文视频。
+DOMAIN,v11-reading-ad.qznovelvod.com,REJECT
