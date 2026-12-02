@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.6.3 | 用 DOMAIN-KEYWORD 拦截所有 *-novelapp.fqnovelvod.com 广告视频变体；听书走 *-fq-tts，不受影响。
+#!desc=v1.6.4 | 在 v1.6.3 基础上为全部广告域名补 extended-matching，拦截 HTTPDNS/直连 IP 连接；听书 *-fq-tts 不受影响。
 #!author=X-opsou
 #!category=去广告
 
@@ -73,3 +73,54 @@ DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,pre-matching
 
 # ===== 可选：福利/金币活动（会连带影响金币入口，默认关闭）=====
 # DOMAIN,vas.snssdk.com,REJECT,pre-matching
+
+# ===== extended-matching：广告 SDK/HTTPDNS 直连 IP 时按 TLS SNI 拦截 =====
+# pre-matching 只覆盖域名解析前；直连 IP 的连接必须靠 extended-matching。
+DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT,extended-matching
+DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v6-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v9-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v13-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v26-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v96-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,extended-matching
+DOMAIN,v5-se-zjnbtc-novelapp.fqnovelvod.com,REJECT,extended-matching
+DOMAIN,lf-reward-video.bytedcdn.com,REJECT,extended-matching
+DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,extended-matching
+DOMAIN-KEYWORD,novelapp.fqnovelvod.com,REJECT,extended-matching
+DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT,extended-matching
+DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT,extended-matching
+DOMAIN,p26-item.ecombdimg.com,REJECT,extended-matching
+DOMAIN,p3-aio.ecombdimg.com,REJECT,extended-matching
+DOMAIN,isaas5-normal-lq.ecombdapi.com,REJECT,extended-matching
+DOMAIN,dig.bdurl.net,REJECT,extended-matching
+DOMAIN,zlink.toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT,extended-matching
+DOMAIN,ad.toutiao.com,REJECT,extended-matching
+DOMAIN,mssdk3-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk3-normal-lq.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk.volces.com,REJECT,extended-matching
+DOMAIN,praisewindow-sinfonlinea.ugsdk.cn,REJECT,extended-matching
+DOMAIN,zlink.ugsdk.cn,REJECT,extended-matching
+DOMAIN,webcast5-open-lq.douyin.com,REJECT,extended-matching
+DOMAIN,webcast-open.douyin.com,REJECT,extended-matching
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT,extended-matching
+DOMAIN,p9-webcast-sign.douyinpic.com,REJECT,extended-matching
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,extended-matching

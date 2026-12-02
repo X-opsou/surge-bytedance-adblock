@@ -18,6 +18,12 @@ https://raw.githubusercontent.com/X-opsou/surge-bytedance-adblock/main/ByteDance
 - 观看广告换取金币/免广告的功能可能不可用或出现空白页；这是拦截广告决策和素材后的预期副作用。
 - 当前规则按实机请求链补齐；阅读正文已实测正常。页面插页广告的最终对照仍需在免广告权益结束后复测。
 
+## v1.6.4 变更（2026-12-03）
+
+- 复测发现广告主机被 DNS REJECT 后，仍然能从 `v95-ynkmtc-novelapp.fqnovelvod.com` 下载 1.23 MB：番茄使用 HTTPDNS/直连 IP，`pre-matching` 只在域名解析前生效，连接建立后 Surge 只看到 IP，就按 China 规则直连了。
+- 为全部 48 条广告域名规则补了对应的 `extended-matching` 规则，用 TLS SNI 在连接建立后继续匹配并 REJECT。
+- 这是 v1.4 有、v1.6 重写时丢掉的关键部分；现在 `pre-matching` + `extended-matching` 双保险。
+
 ## v1.6.3 变更（2026-12-03）
 
 - v1.6.2 用 `DOMAIN-SUFFIX,novelapp.fqnovelvod.com` 没有命中 `v95-aw-novelapp.fqnovelvod.com`：`-novelapp` 是主机名标签的一部分，不是 `.novelapp` 子域。
