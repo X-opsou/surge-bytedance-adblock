@@ -1,5 +1,5 @@
-#!name=字节系广告拦截 Lite
-#!desc=v1.0.0 | 番茄小说等字节系 App 的独立广告域名拦截；无需 MITM 或脚本。
+#!name=字节系广告拦截
+#!desc=v1.1.0 | 独立广告域名与指定 HTTPS 广告路径；仅解密少量主机，不运行脚本。
 
 [Rule]
 # 穿山甲广告投放与素材。
@@ -19,3 +19,32 @@ DOMAIN,p9-ad-sign.byteimg.com,REJECT
 
 # 番茄阅读页广告视频；不拦同域的正文视频。
 DOMAIN,v11-reading-ad.qznovelvod.com,REJECT
+
+# 番茄广告位的多线路投放与素材。
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,ad.toutiao.com,REJECT
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
+DOMAIN,v5-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v6-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v9-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v13-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v26-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v96-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+
+[URL Rewrite]
+# 只拦明确的广告素材与广告接口路径。
+^https://sf3-ttcdn-tos\.pstatp\.com/(?:obj|img)/(?:ad-app-package|ad|ad-site-adstyle-public)(?:/|\?|$) - reject
+^https://sf3-ttcdn-tos\.pstatp\.com/obj/ad-pattern/renderer(?:/|\?|$) - reject
+^https://sf3-ttcdn-tos\.pstatp\.com/obj/mosaic-legacy/[^?]+\?(?:[^#]*&)?from=ad(?:&|$) - reject
+^https://novel\.snssdk\.com/api/ad(?:/|\?|$) - reject
+^https://api5-normal-sinfonlinea\.fqnovel\.com/api/ad(?:/|\?|$) - reject
+
+[MITM]
+hostname = %APPEND% sf3-ttcdn-tos.pstatp.com, novel.snssdk.com, api5-normal-sinfonlinea.fqnovel.com
