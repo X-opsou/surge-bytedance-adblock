@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.6.1 | 在 v1.6.0 基础上补拦金币页/福利页激励视频使用的 v5-novelapp.fqnovelvod.com；可能影响听书，异常时先关闭模块。
+#!desc=v1.6.2 | 用 DOMAIN-SUFFIX 拦截所有 *-novelapp.fqnovelvod.com 广告视频变体；听书走 *-fq-tts，不受影响。
 #!author=X-opsou
 #!category=去广告
 
@@ -29,6 +29,10 @@ DOMAIN,lf-reward-video.bytedcdn.com,REJECT,pre-matching
 # 金币页/福利页的激励视频走 v5-novelapp；该域也可能承载听书。
 # 若听书不可用，先关闭本模块或删除本行对照。
 DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,pre-matching
+# 2026-12-03 复测：阅读页广告又使用 v95-aw-novelapp.fqnovelvod.com。
+# 所有 *-novelapp 变体（v5、v5-se-...、v95-aw-...）都用于广告视频；
+# TTS 使用独立的 *-fq-tts.fqnovelvod.com，不会被这条后缀命中。
+DOMAIN-SUFFIX,novelapp.fqnovelvod.com,REJECT,pre-matching
 
 # ===== 广告素材 / 落地页 =====
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching

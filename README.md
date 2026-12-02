@@ -18,6 +18,12 @@ https://raw.githubusercontent.com/X-opsou/surge-bytedance-adblock/main/ByteDance
 - 观看广告换取金币/免广告的功能可能不可用或出现空白页；这是拦截广告决策和素材后的预期副作用。
 - 当前规则按实机请求链补齐；阅读正文已实测正常。页面插页广告的最终对照仍需在免广告权益结束后复测。
 
+## v1.6.2 变更（2026-12-03）
+
+- 30 分钟免广告权益到期后复测阅读页广告，发现视频又换成 `v95-aw-novelapp.fqnovelvod.com`（2.07 MB）。说明广告会在 `v5`、`v5-se-...`、`v95-aw-...` 等 `*-novelapp` 变体之间轮换。
+- 改为 `DOMAIN-SUFFIX,novelapp.fqnovelvod.com,REJECT,pre-matching`，覆盖所有 `*-novelapp` 广告视频变体。
+- 同期实测听书音频走 `v11-fq-tts.fqnovelvod.com`（约 8.9 MB），不会被该后缀命中；v1.6.2 下听书仍正常播放。
+
 ## v1.6.1 变更（2026-12-03）
 
 - 金币页/福利页「看视频赚金币」的激励视频实际使用 `v5-novelapp.fqnovelvod.com`（实机抓到 5.6 MB 视频），不是阅读页的 `v5-se-...-novelapp`。
