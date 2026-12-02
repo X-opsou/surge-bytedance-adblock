@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.1.0 | 独立广告域名与指定 HTTPS 广告路径；仅解密少量主机，不运行脚本。
+#!desc=v1.2.0 | 独立广告域名与指定 HTTPS 广告路径；仅解密少量主机，不运行脚本。
 
 [Rule]
 # 穿山甲广告投放与素材。
@@ -37,6 +37,16 @@ DOMAIN,v26-reading-ad.qznovelvod.com,REJECT
 DOMAIN,v96-reading-ad.qznovelvod.com,REJECT
 DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
 DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+
+# 番茄阅读：参考可莉方案，仅增列活动/推广和监测专用主机。
+# vas 可能同时影响金币或活动入口。
+DOMAIN,vas.snssdk.com,REJECT
+DOMAIN,minigame3-normal.zijieapi.com,REJECT
+DOMAIN,minigame5-normal.zijieapi.com,REJECT
+DOMAIN,mon3-misc.fqnovel.com,REJECT
+DOMAIN,mon11-misc.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
 
 [URL Rewrite]
 # 只拦明确的广告素材与广告接口路径。
