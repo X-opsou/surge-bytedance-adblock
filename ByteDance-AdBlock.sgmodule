@@ -1,10 +1,10 @@
 #!name=字节系广告拦截
-#!desc=v1.2.0 | 独立广告域名与指定 HTTPS 广告路径；仅解密少量主机，不运行脚本。
+#!desc=v1.3.0 | 独立广告域名、HTTPS 广告路径、番茄部分 JSON 响应过滤；不加载远程脚本。
 
 [Rule]
 # 穿山甲广告投放与素材。
-DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
-DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
 
@@ -21,7 +21,7 @@ DOMAIN,p9-ad-sign.byteimg.com,REJECT
 DOMAIN,v11-reading-ad.qznovelvod.com,REJECT
 
 # 番茄广告位的多线路投放与素材。
-DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN,ad.toutiao.com,REJECT
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
@@ -55,6 +55,10 @@ DOMAIN,mon.toutiaocloud.com,REJECT
 ^https://sf3-ttcdn-tos\.pstatp\.com/obj/mosaic-legacy/[^?]+\?(?:[^#]*&)?from=ad(?:&|$) - reject
 ^https://novel\.snssdk\.com/api/ad(?:/|\?|$) - reject
 ^https://api5-normal-sinfonlinea\.fqnovel\.com/api/ad(?:/|\?|$) - reject
+
+[Body Rewrite]
+# Surge iOS 5.14.0+：仅过滤目标 JSON 中带明确广告标记的条目。
+http-response-jq ^https://api5-normal-sinfonlinea\.fqnovel\.com/reading/(?:feed/v[0-9]+|reader/(?:feed|config|page_list|ad)/v[0-9]+)(?:\?|$) 'def marked: if type!="object" then false else ([.cell_type?,.type?,.item_type?,.page_type?,.ad_slot?] | any(. == "ad" or . == "advertisement" or . == "sponsored_ad" or . == "page_front_ad" or . == "page_middle_ad" or . == "page_end_ad" or . == "reader_ad" or . == "reader_banner" or . == "video_reader_ad" or . == "reader_disconnected_ad" or . == "rewarded_video")) or (.is_ad == true or .is_ad == 1 or .is_ad == "1") or ((.ad_info | type) == "object" and (.ad_info | length) > 0 and ((.book_data // null) == null) and ((.chapter_id // null) == null)) end; . as $original | if type=="object" and (.data | type)=="object" and ((.code // 0) == 0) then .data |= walk(if type=="object" then with_entries(if ((.key=="cell_list" or .key=="page_list" or .key=="pages" or .key=="items" or .key=="item_list") and (.value|type)=="array") then .value |= map(select(marked | not)) elif ((.key=="ad_slots" or .key=="ad_list" or .key=="ad_slot_list" or .key=="advertisements" or .key=="reader_ads") and (.value|type)=="array") then .value=[] else . end) else . end) else . end | select(. != $original)'
 
 [MITM]
 hostname = %APPEND% sf3-ttcdn-tos.pstatp.com, novel.snssdk.com, api5-normal-sinfonlinea.fqnovel.com
