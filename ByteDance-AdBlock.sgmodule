@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.6.4 | 在 v1.6.3 基础上为全部广告域名补 extended-matching，拦截 HTTPDNS/直连 IP 连接；听书 *-fq-tts 不受影响。
+#!desc=v1.6.5 | 收窄番茄视频域名匹配，保留 DNS 提前拦截与扩展匹配。
 #!author=X-opsou
 #!category=去广告
 
@@ -30,10 +30,10 @@ DOMAIN,lf-reward-video.bytedcdn.com,REJECT,pre-matching
 # 若听书不可用，先关闭本模块或删除本行对照。
 DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,pre-matching
 # 2026-12-03 复测：阅读页广告又使用 v95-aw-novelapp.fqnovelvod.com。
-# 所有 *-novelapp 变体（v5、v5-se-...、v95-aw-...）都用于广告视频；
-# TTS 使用独立的 *-fq-tts.fqnovelvod.com，不会被这条关键字命中。
-# 注意：这里必须用 DOMAIN-KEYWORD，DOMAIN-SUFFIX 匹配不到 -novelapp 这种连字符后缀。
-DOMAIN-KEYWORD,novelapp.fqnovelvod.com,REJECT,pre-matching
+# 以下模式覆盖已观察到的 v5、v5-se-...、v95-aw-... 等视频主机；
+# 已观察到的听书主机 *-fq-tts.fqnovelvod.com 不会被这条规则命中。
+# 按完整主机名匹配，不使用未限定边界的子串规则。
+DOMAIN-WILDCARD,v[0-9]*-novelapp.fqnovelvod.com,REJECT,pre-matching
 
 # ===== 广告素材 / 落地页 =====
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching
@@ -95,7 +95,7 @@ DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,extended-matching
 DOMAIN,v5-se-zjnbtc-novelapp.fqnovelvod.com,REJECT,extended-matching
 DOMAIN,lf-reward-video.bytedcdn.com,REJECT,extended-matching
 DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,extended-matching
-DOMAIN-KEYWORD,novelapp.fqnovelvod.com,REJECT,extended-matching
+DOMAIN-WILDCARD,v[0-9]*-novelapp.fqnovelvod.com,REJECT,extended-matching
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
 DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
