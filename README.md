@@ -1,6 +1,6 @@
 # 字节系广告拦截
 
-Surge iOS / macOS 的独立模块。用广告专用域名拦截、HTTPS 路径拦截及 Surge 内置 JQ 响应过滤，减少广告素材和接口下发的广告条目。
+Surge iOS / macOS 的独立模块。用广告专用域名拦截，减少番茄小说阅读页的激励视频、插页、广告素材和广告 SDK 请求。
 
 ## 安装
 
@@ -8,14 +8,28 @@ Surge iOS / macOS 的独立模块。用广告专用域名拦截、HTTPS 路径�
 
 https://raw.githubusercontent.com/X-opsou/surge-bytedance-adblock/main/ByteDance-AdBlock.sgmodule
 
-已安装旧版可在 Surge 更新同一个模块。域名拦截无需证书；HTTPS 路径规则需要开启 Surge 的 MITM，并在 iOS 信任 Surge 自己生成的证书。MITM 仅追加模块所列三个主机；如 App 因证书校验出现转圈，先关闭本模块排查。
+已安装旧版可在 Surge 更新同一个模块。v1.6.0 起只使用域名规则，不需要开启 MITM，也不要求信任证书。
 
 ## 范围和限制
 
-- 目标是减少番茄小说、红果等 App 使用独立广告域名的开屏、插屏和素材请求。规则也可能命中其他使用穿山甲的 App。
-- 不封整个 zijieapi.com、snssdk.com、fqnovel.com 或字节图片 CDN；不拦 TNC、dig.bdurl.net、正文与听书域名。不会伪造会员状态或奖励。
-- 只处理已列明接口的 JSON 广告字段；超出系统限制、二进制响应或本地插入的广告可能保留。观看广告换取奖励的功能可能不可用。
-- 当前试用规则已通过静态检查，去广告效果和正常媒体仍待实机验证。启用后可在 Surge 请求记录确认规则命中并对比新章、听书、评论和书架；有异常先关闭本模块。建议别和旧版字节整域拦截模块同时启用。
+- 目标是减少番茄小说、红果等 App 使用独立广告域名的开屏、插屏、激励视频和素材请求。规则也可能命中其他使用穿山甲的 App。
+- 不封整个 zijieapi.com、snssdk.com、fqnovel.com 或字节图片 CDN；不拦正文、TNC、听书/TTS 主域。不会伪造会员状态或奖励。
+- 被拦截的广告如果已经下载到 App 缓存，仍可能显示到缓存失效；清一次番茄内置缓存后再测试更准确。
+- 观看广告换取金币/免广告的功能可能不可用或出现空白页；这是拦截广告决策和素材后的预期副作用。
+- 当前规则按实机请求链补齐；阅读正文已实测正常。页面插页广告的最终对照仍需在免广告权益结束后复测。
+
+## v1.6.0 变更（2026-12-03）
+
+- 放弃 v1.3–v1.5 的 MITM + URL Rewrite + JQ Body Rewrite：番茄的阅读接口走 QUIC，且自有 API 有证书校验，抓包时无法稳定读出或改写响应；继续依赖这些规则会误判“已修复”。
+- 改为纯域名级别的 `pre-matching` 拦截，模块规则先于 profile 里的 China_All 分流命中，不再依赖解密。
+- 2026-12-03 00:18 在 iPhone 上通过阅读页的「看视频免广告」入口复现激励视频，抓到完整请求链后新增：
+  - 视频本体：`v5-se-zjnbtc-novelapp.fqnovelvod.com`（2.79 MB）、`lf-reward-video.bytedcdn.com`（354 KB）
+  - 广告素材：`p3-ad-sign.byteimg.com`（435 KB）、`p9-ad-sign.byteimg.com`（113 KB）
+  - 广告决策/SDK：`ads5-normal-lq.zijieapi.com`（19 KB）、`mssdk3-normal-hl.zijieapi.com`（5 KB）
+  - 落地页/电商素材：`lf-cdn-tos.bytescm.com`、`sf3-cdn-tos.toutiaostatic.com`、`p26-item.ecombdimg.com`、`p3-aio.ecombdimg.com`、`isaas5-normal-lq.ecombdapi.com`
+  - 直播/短剧广告位：`webcast5-open-lq.douyin.com`
+- **移除** `v5-novelapp.fqnovelvod.com` 的拦截：该域同时承载听书/TTS，v1.5.1 的精确拦截可能误伤听书；新增的 `v5-se-...-novelapp` 才是本次命中的激励视频。
+- 不新增 MITM 主机，不修改账号、会员、金币或正文接口。
 
 ## v1.5.1 试用版与实测记录
 

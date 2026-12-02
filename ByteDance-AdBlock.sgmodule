@@ -1,23 +1,21 @@
 #!name=字节系广告拦截
-#!desc=v1.5.1 试用版 | 新增一个番茄视频候选域的精确拦截；可能影响该域上的正常媒体。
+#!desc=v1.6.0 | 番茄小说阅读广告实测规则：拦截激励视频/插页的广告决策、穿山甲素材、奖励视频 CDN 与广告 SDK；保留正文与听书主域。
+#!author=X-opsou
+#!category=去广告
 
 [Rule]
-# 广告专用主机在 DNS / TCP 阶段提前拦截（Surge iOS 5.14+）。
+# ===== 番茄广告决策 / 投放 =====
 DOMAIN,ads3-normal.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads5-normal.zijieapi.com,REJECT,pre-matching
-DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching
-DOMAIN,p6-ad-sign.byteimg.com,REJECT,pre-matching
-DOMAIN,p9-ad-sign.byteimg.com,REJECT,pre-matching
-# 试用：番茄视频候选，仅匹配精确域名。
-DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,pre-matching
-DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads3-normal-lq.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads5-normal-lf.zijieapi.com,REJECT,pre-matching
 DOMAIN,ads5-normal-lq.zijieapi.com,REJECT,pre-matching
-DOMAIN,v5-reading-ad.qznovelvod.com,REJECT,pre-matching
+
+# ===== 番茄阅读页广告视频 =====
+DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v6-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v9-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v13-reading-ad.qznovelvod.com,REJECT,pre-matching
@@ -25,66 +23,46 @@ DOMAIN,v26-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v96-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT,pre-matching
 DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,pre-matching
+# 2026-12-03 实机命中的激励视频视频文件（2.79 MB）。
+# 注意：不要拦 v5-novelapp.fqnovelvod.com，该域同时承载听书/TTS。
+DOMAIN,v5-se-zjnbtc-novelapp.fqnovelvod.com,REJECT,pre-matching
+DOMAIN,lf-reward-video.bytedcdn.com,REJECT,pre-matching
 
-# 穿山甲广告投放与素材。
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
-DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+# ===== 广告素材 / 落地页 =====
+DOMAIN,p3-ad-sign.byteimg.com,REJECT,pre-matching
+DOMAIN,p6-ad-sign.byteimg.com,REJECT,pre-matching
+DOMAIN,p9-ad-sign.byteimg.com,REJECT,pre-matching
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT,pre-matching
+DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT,pre-matching
+DOMAIN,p26-item.ecombdimg.com,REJECT,pre-matching
+DOMAIN,p3-aio.ecombdimg.com,REJECT,pre-matching
+DOMAIN,isaas5-normal-lq.ecombdapi.com,REJECT,pre-matching
+DOMAIN,dig.bdurl.net,REJECT,pre-matching
+DOMAIN,zlink.toutiao.com,REJECT,pre-matching
 
-# 广告专用 API；保留同主域下的其他 API。
-DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
+# ===== 穿山甲 / Pangle =====
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,pre-matching
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT,pre-matching
+DOMAIN,ad.toutiao.com,REJECT,pre-matching
 
-# 广告素材签名子域；不封整个图片 CDN。
-DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
-DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
-DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
-# 试用：番茄视频候选，仅匹配精确域名。
-DOMAIN,v5-novelapp.fqnovelvod.com,REJECT,extended-matching
+# ===== 广告 SDK / 激励弹窗 =====
+DOMAIN,mssdk3-normal-hl.zijieapi.com,REJECT,pre-matching
+DOMAIN,mssdk3-normal-lq.zijieapi.com,REJECT,pre-matching
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT,pre-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,pre-matching
+DOMAIN,mssdk.volces.com,REJECT,pre-matching
+DOMAIN,praisewindow-sinfonlinea.ugsdk.cn,REJECT,pre-matching
+DOMAIN,zlink.ugsdk.cn,REJECT,pre-matching
 
-# 番茄阅读页广告视频；不拦同域的正文视频。
-DOMAIN,v11-reading-ad.qznovelvod.com,REJECT,extended-matching
+# ===== 直播 / 短剧广告位 =====
+DOMAIN,webcast5-open-lq.douyin.com,REJECT,pre-matching
+DOMAIN,webcast-open.douyin.com,REJECT,pre-matching
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT,pre-matching
+DOMAIN,p9-webcast-sign.douyinpic.com,REJECT,pre-matching
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,pre-matching
 
-# 番茄广告位的多线路投放与素材。
-DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
-DOMAIN,ad.toutiao.com,REJECT
-DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads3-normal-lf.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads3-normal-lq.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads5-normal-lf.zijieapi.com,REJECT,extended-matching
-DOMAIN,ads5-normal-lq.zijieapi.com,REJECT,extended-matching
-DOMAIN,v5-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v6-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v9-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v13-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v26-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v96-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v5-bd-daily-reading-ad.qznovelvod.com,REJECT,extended-matching
-DOMAIN,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT,extended-matching
-
-# 番茄阅读：参考可莉方案，仅增列活动/推广和监测专用主机。
-# vas 可能同时影响金币或活动入口。
-DOMAIN,vas.snssdk.com,REJECT
-DOMAIN,minigame3-normal.zijieapi.com,REJECT
-DOMAIN,minigame5-normal.zijieapi.com,REJECT
-DOMAIN,mon3-misc.fqnovel.com,REJECT
-DOMAIN,mon11-misc.fqnovel.com,REJECT
-DOMAIN,mon11-misc-lq.fqnovel.com,REJECT,extended-matching
-DOMAIN,mon.toutiaocloud.com,REJECT
-
-[URL Rewrite]
-# 只拦明确的广告素材与广告接口路径。
-^https://sf3-ttcdn-tos\.pstatp\.com/(?:obj|img)/(?:ad-app-package|ad|ad-site-adstyle-public)(?:/|\?|$) - reject
-^https://sf3-ttcdn-tos\.pstatp\.com/obj/ad-pattern/renderer(?:/|\?|$) - reject
-^https://sf3-ttcdn-tos\.pstatp\.com/obj/mosaic-legacy/[^?]+\?(?:[^#]*&)?from=ad(?:&|$) - reject
-^https://novel\.snssdk\.com/api/ad(?:/|\?|$) - reject
-^https://api5-normal-sinfonlinea\.fqnovel\.com/api/ad(?:/|\?|$) - reject
-
-[Body Rewrite]
-# Surge iOS 5.14.0+：仅过滤目标 JSON 中带明确广告标记的条目。
-http-response-jq ^https://api5-normal-sinfonlinea\.fqnovel\.com/reading/(?:feed/v[0-9]+|reader/(?:feed|config|page_list|ad)/v[0-9]+)(?:\?|$) 'def marked: if type!="object" then false else ([.cell_type?,.type?,.item_type?,.page_type?,.ad_slot?,.cellType?,.itemType?,.pageType?,.adSlot?,.ad_type?,.adType?] | any(if type=="string" then (ascii_downcase as $kind | $kind == "ad" or $kind == "advertisement" or $kind == "sponsored_ad" or $kind == "page_front_ad" or $kind == "page_middle_ad" or $kind == "page_end_ad" or $kind == "reader_ad" or $kind == "reader_banner" or $kind == "video_reader_ad" or $kind == "reader_disconnected_ad" or $kind == "rewarded_video") else false end)) or ([.is_ad?,.isAd?,.is_advert?,.isAdvert?,.is_advertisement?,.isAdvertisement?] | any(. == true or . == 1 or . == "1" or . == "true")) or (([.ad_info?,.adInfo?,.ad_data?,.adData?] | any(type == "object" and length > 0)) and ((.book_data // .bookData // null) == null) and ((.chapter_id // .chapterId // null) == null)) end; . as $original | if type=="object" and (.data | type)=="object" and ((.code // 0) == 0) then .data |= walk(if type=="object" then with_entries(if ((.key=="cell_list" or .key=="page_list" or .key=="pages" or .key=="items" or .key=="item_list" or .key=="cellList" or .key=="pageList" or .key=="itemList") and (.value|type)=="array") then .value |= map(select(marked | not)) elif ((.key=="ad_slots" or .key=="ad_list" or .key=="ad_slot_list" or .key=="advertisements" or .key=="reader_ads" or .key=="adSlots" or .key=="adList" or .key=="adSlotList" or .key=="readerAds") and (.value|type)=="array") then .value=[] else . end) else . end) else . end | select(. != $original)'
-
-[MITM]
-hostname = %APPEND% sf3-ttcdn-tos.pstatp.com, novel.snssdk.com, api5-normal-sinfonlinea.fqnovel.com
+# ===== 可选：福利/金币活动（会连带影响金币入口，默认关闭）=====
+# DOMAIN,vas.snssdk.com,REJECT,pre-matching
