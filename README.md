@@ -17,6 +17,10 @@ https://raw.githubusercontent.com/X-opsou/surge-bytedance-adblock/main/ByteDance
 - 只处理已列明接口的 JSON 广告字段；超出系统限制、二进制响应或本地插入的广告可能保留。观看广告换取奖励的功能可能不可用。
 - 规则经过静态检查，未在当前版本的番茄小说／红果 App 实测。启用后可在 Surge 请求记录确认规则命中并对比新章、听书、评论和书架；有异常先关闭本模块。建议别和旧版字节整域拦截模块同时启用。
 
+## v1.4.0 变更
+
+针对少量已列名的广告素材和监测主机启用 Surge 的 extended-matching，允许用 TLS SNI 或 HTTP Host 匹配直接连 IP 的请求。域名列表、HTTPS 解密和正文过滤范围不变；不封共享视频 CDN。
+
 ## v1.3.0 变更
 
 Surge iOS 5.14.0+ / macOS 5.9.0+ 可用内置 JQ。保留三个既有 MITM 主机，只在番茄的阅读推荐和少量阅读器候选路径过滤带明确标记的广告条目及广告位数组，不改登录、章节正文或金币字段。已用合成响应校验，尚未 iPhone 实机确认翻页广告是否走这些接口。无远程脚本或数据上报。
@@ -36,3 +40,4 @@ Surge iOS 5.14.0+ / macOS 5.9.0+ 可用内置 JQ。保留三个既有 MITM 主�
 - [番茄社区重写规则](https://github.com/zqzess/rule_for_quantumultX/blob/master/QuantumultX/rewrite/FanQieNovel.qxrewrite)
 - [可莉插件中心](https://hub.kelee.one/)；[用于比对的 Surge 转换版源码](https://raw.githubusercontent.com/zwjtano/kelee-loon-surge-modules/master/modules/DragonRead_remove_ads.sgmodule)
 - [Surge JQ Body Rewrite](https://manual.nssurge.com/http/body-rewrite.html#jq-body-rewrite-ios-5-14-0-mac-5-9-0)；[番茄社区公开接口结构](https://github.com/taiji951906413/fanqie-loon)
+- [Surge 域名规则与 extended-matching](https://manual.nssurge.com/rules/domain.html)

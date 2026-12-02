@@ -1,5 +1,5 @@
 #!name=字节系广告拦截
-#!desc=v1.3.0 | 独立广告域名、HTTPS 广告路径、番茄部分 JSON 响应过滤；不加载远程脚本。
+#!desc=v1.4.0 | 独立广告域名、HTTPS 广告路径、番茄部分 JSON 响应过滤；不加载远程脚本。
 
 [Rule]
 # 穿山甲广告投放与素材。
@@ -13,9 +13,9 @@ DOMAIN,ads3-normal.zijieapi.com,REJECT
 DOMAIN,ads5-normal.zijieapi.com,REJECT
 
 # 广告素材签名子域；不封整个图片 CDN。
-DOMAIN,p3-ad-sign.byteimg.com,REJECT
-DOMAIN,p6-ad-sign.byteimg.com,REJECT
-DOMAIN,p9-ad-sign.byteimg.com,REJECT
+DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,p9-ad-sign.byteimg.com,REJECT,extended-matching
 
 # 番茄阅读页广告视频；不拦同域的正文视频。
 DOMAIN,v11-reading-ad.qznovelvod.com,REJECT
@@ -45,7 +45,7 @@ DOMAIN,minigame3-normal.zijieapi.com,REJECT
 DOMAIN,minigame5-normal.zijieapi.com,REJECT
 DOMAIN,mon3-misc.fqnovel.com,REJECT
 DOMAIN,mon11-misc.fqnovel.com,REJECT
-DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT,extended-matching
 DOMAIN,mon.toutiaocloud.com,REJECT
 
 [URL Rewrite]
